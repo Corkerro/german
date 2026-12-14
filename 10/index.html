@@ -1,0 +1,163 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WortQuiz · Немецкий</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#192f39;font:16px/1.45 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:26px 16px}header,.row,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:20px}strong{font-size:23px;letter-spacing:-1px;display:flex;align-items:center;gap:9px}small,footer{font-size:13px;color:#52666b}nav{flex-wrap:wrap;margin-bottom:16px}select,button{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #d5dddb;border-radius:12px;padding:12px 16px}select{font-size:14px;max-width:100%;flex:auto;padding:10px}article{background:white;border:1px solid #e3e3da;border-radius:24px;padding:clamp(16px,4vw,32px);box-shadow:0 6px 0 #eaeae1}.row{font-size:14px;font-weight:600}.track{height:6px;background:#edf0ea;border-radius:6px;margin:12px 0 24px}.track div{height:100%;background:#13816e;border-radius:6px}.hero{text-align:center;background:#ffedce;border-radius:17px;padding:22px 12px}.tag{color:#8f4b24;font-size:13px;font-weight:650}h1{font: bold clamp(28px,5vw,41px)/1.16 Georgia,serif;margin:9px 0;overflow-wrap:anywhere}p{font-size:15px;margin:18px 0 12px}button{width:100%;font-weight:600}.opt{overflow-wrap:anywhere;display:flex;align-items:center;gap:14px;text-align:left;margin:9px 0;font-weight:500;min-height:60px}.opt b{background:#f0f3f2;border-radius:9px;min-width:31px;text-align:center;padding:4px;font-size:15px}.opt small{display:block;font-size:15px;margin-top:3px}button:disabled{cursor:default;opacity:1}.ok{background:#e2f6ec;border-color:#339574;color:#075b42}.bad{background:#fff0eb;border-color:#d6826f;color:#932e1d}.ok b{background:#117858;color:white}.bad b{background:#b74029;color:white}button:enabled:hover{border-color:#12836c;box-shadow:0 1px 4px #12443320}.go{background:#154c47;color:white;border:0;margin-top:10px;padding:15px}.go:hover{background:#106258}footer{margin-top:20px}footer button{font-size:13px;width:auto;background:none;border:none;padding:6px}summary{cursor:pointer}details{margin-top:16px}li{margin:10px 0}#status{font-weight:650}.hint{margin-top:12px;text-align:center} @media(max-width:540px){main{padding:14px 10px}nav{gap:6px}select:first-child{width:100%}select{padding:9px 4px}.opt{padding:11px;gap:10px}.hero{padding:16px 8px}footer small{display:none}header{margin-bottom:12px}}
+</style>
+<main><header><strong><svg width="37" height="37" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#154c47"/><path d="M6 10Q13 9 19 14V32Q13 27 6 28" fill="#ffd28b"/><path d="M34 10Q27 9 21 14V32Q27 27 34 28" fill="#fff"/></svg>WortQuiz</strong><small>Немецкий · 116 карточек</small></header>
+<nav><select id="topic" aria-label="Раздел"><option>Оба раздела</option><option>Wissenserwerb · 57</option><option>Fähigkeiten und Fertigkeiten · 59</option></select><select id="mode" aria-label="Направление"><option>Слово → описание</option><option>Описание → слово</option></select><select id="size" aria-label="Размер раунда"><option value="10">По 10</option><option value="20">По 20</option><option value="116">Все слова</option></select></nav>
+<article id="card"></article><footer><small>1–4 · ответ　 0 · не знаю　 Enter · дальше</small><button id="restart">↻ Начать заново</button></footer></main>
+<script>
+const data=`
+die Anhäufung|накопление, скопление|eine große Menge, die sich angesammelt hat|большое количество того, что накопилось
+die Assoziation|ассоциация|eine gedankliche Verbindung zwischen zwei Dingen|мысленная связь между двумя вещами
+die Auffassung|мнение, точка зрения|die Art, wie jemand eine Sache sieht|то, как человек смотрит на какой-либо вопрос
+die Berücksichtigung|учёт, принятие во внимание|das Einbeziehen eines wichtigen Aspekts|включение важного аспекта в рассмотрение
+der Besserwisser / die Besserwisserin|всезнайка|jemand, der meint, immer mehr zu wissen als andere|тот, кто считает, что всегда знает больше других
+die Einsicht|осознание, понимание|das Erkennen, warum etwas so ist|понимание того, почему дело обстоит именно так
+die Erprobung|испытание, апробация|ein Test unter praktischen Bedingungen|проверка на практике
+die Fachrichtung|специальность, направление|ein bestimmtes Gebiet innerhalb eines Studiums oder Berufs|конкретная область учёбы или профессии
+die Fantasie|воображение|die Fähigkeit, sich Dinge auszudenken|способность что-либо придумывать
+die Formel|формула|ein Zusammenhang, der mit Zeichen ausgedrückt wird|зависимость, выраженная с помощью символов
+die Gesamtheit|совокупность|alle Teile zusammen als ein Ganzes|все части вместе как единое целое
+die Investition|инвестиция, вложение|der Einsatz von Geld oder Zeit für einen späteren Nutzen|вложение денег или времени ради будущей пользы
+der Laie / die Laiin|неспециалист, дилетант|eine Person ohne Fachkenntnisse auf einem Gebiet|человек без специальных знаний в определённой области
+der Lieferant / die Lieferantin|поставщик, поставщица|eine Person oder Firma, die Kunden mit Waren versorgt|человек или фирма, снабжающие клиентов товарами
+die Medienkompetenz|медиаграмотность|die Fähigkeit, Medien kritisch und sinnvoll zu nutzen|умение критически и осмысленно использовать медиа
+die Öffnungszeiten|часы работы|die Zeiten, zu denen ein Geschäft geöffnet ist|время, когда магазин открыт
+die Orientierung|ориентация|die Fähigkeit, sich in einer Umgebung zurechtzufinden|способность находить дорогу в окружающем пространстве
+das Schlagwort|ключевое слово, броский лозунг|ein kurzer, einprägsamer Ausdruck für ein Thema|краткое запоминающееся выражение, передающее суть темы
+die Theorie|теория|ein System von Ideen, das bestimmte Phänomene erklärt|система идей, объясняющая определённые явления
+der Umrechnungskurs|обменный курс|das Wertverhältnis zwischen zwei Währungen|соотношение стоимости двух валют
+das Universalgenie|разносторонний гений|ein Mensch mit außergewöhnlichen Fähigkeiten auf vielen Gebieten|человек с выдающимися способностями во многих областях
+der Wettbewerbsvorteil|конкурентное преимущество|etwas, das eine Firma stärker als ihre Konkurrenz macht|то, что делает компанию сильнее конкурентов
+der Wissensbereich|область знаний|ein Themengebiet, zu dem es bestimmte Kenntnisse gibt|тематическая область, по которой существуют определённые знания
+die Wissenschaft|наука|die systematische Erforschung der Welt|систематическое исследование мира
+die Wissensdatenbank|база знаний|eine digitale Sammlung von Informationen zum Nachschlagen|электронное собрание справочных сведений
+die Wissensgesellschaft|общество знаний|eine Gesellschaft, in der Bildung und Information zentral sind|общество, в котором образование и информация играют ключевую роль
+die Wissenslücke|пробел в знаниях|etwas, das man noch nicht weiß, aber wissen sollte|то, чего пока не знаешь, хотя следовало бы
+der Wissenszuwachs|прирост знаний|das, was man neu dazugelernt hat|то новое, чему человек научился
+betonen|подчёркивать|etwas besonders hervorheben|особо выделять что-либо
+generieren|генерировать, создавать|etwas erzeugen oder hervorbringen|что-либо производить или создавать
+lehren|преподавать, обучать|anderen Kenntnisse vermitteln|передавать знания другим
+repräsentieren|представлять|für eine Gruppe nach außen auftreten|выступать от лица группы
+verkörpern|олицетворять, воплощать|eine Idee durch die eigene Person sichtbar machen|своим примером наглядно выражать идею
+indogermanisch|индоевропейский|zur selben Sprachfamilie wie Deutsch, Russisch und Hindi gehörend|принадлежащий к той же языковой семье, что немецкий, русский и хинди
+konkret|конкретный|genau bestimmt und nicht abstrakt|точно определённый и не абстрактный
+permanent|постоянный, постоянно|dauerhaft, über die ganze Zeit hinweg|на постоянной основе, в течение всего времени
+synonym|синонимичный|von gleicher oder sehr ähnlicher Bedeutung|с таким же или очень близким значением
+umfangreich|обширный|viele Teile oder Aspekte umfassend|охватывающий множество частей или аспектов
+unentwegt|непрестанно|immer weiter, ohne eine Pause zu machen|всё время продолжая, без пауз
+vertrauenswürdig|заслуживающий доверия|so zuverlässig, dass man sich darauf verlassen kann|настолько надёжный, что можно положиться
+vorhanden|имеющийся в наличии|da, bereits existent|присутствующий, уже существующий
+wissensdurstig|любознательный, жаждущий знаний|begierig darauf, Neues zu lernen|очень стремящийся узнавать новое
+zugänglich|доступный|so, dass man es erreichen oder nutzen kann|такой, до которого можно добраться или которым можно пользоваться
+an Gültigkeit verlieren|утрачивать силу|nicht mehr gelten|больше не действовать
+sich auszeichnen durch|отличаться чем-либо|durch eine besondere Eigenschaft auffallen|выделяться особым качеством
+sich etw. aneignen|усваивать, осваивать что-либо|etwas lernen, bis man es beherrscht|учиться чему-либо до полного овладения
+etw. anstreben|стремиться к чему-либо|ein bestimmtes Ziel erreichen wollen|хотеть достичь определённой цели
+etw. wird großgeschrieben|чему-либо придают большое значение|auf etwas wird besonders viel Wert gelegt|чему-либо уделяют особое внимание
+freie Wirtschaft|частный сектор экономики|der Bereich der Wirtschaft außerhalb des öffentlichen Dienstes|сфера экономики за пределами государственной службы
+gleichsetzen mit|приравнивать к|zwei Dinge als gleich betrachten|считать две вещи равнозначными
+Informationen aus dem Internet ziehen|черпать информацию из интернета|sich online über etwas informieren|узнавать о чём-либо в сети
+die innere Reife|внутренняя зрелость|die Fähigkeit, überlegt und verantwortungsvoll zu handeln|способность действовать обдуманно и ответственно
+eine klare Aussage|чёткое высказывание|eine Äußerung, die man eindeutig verstehen kann|высказывание, которое можно понять однозначно
+die spezialisierte Branche|узкоспециализированная отрасль|ein Wirtschaftszweig mit einem engen fachlichen Schwerpunkt|отрасль экономики с узкой направленностью
+stetiges Lernen|непрерывное обучение|sich regelmäßig weiterbilden|регулярно пополнять свои знания
+Wissen erschließen|получать доступ к знаниям, осваивать их|sich neue Kenntnisse durch eigenes Nachdenken erarbeiten|получать новые знания путём самостоятельных размышлений
+zur Genüge|в достаточной мере, вдоволь|genug oder sogar mehr als genug|достаточно или даже более чем достаточно
+die Abstufung|градация|eine Einteilung nach Stärke oder Grad|деление по силе или степени
+das Aufgabenformat|формат задания|die Form, in der eine Aufgabe gestellt wird|форма, в которой даётся задание
+die Ausdrucksfähigkeit|умение выражать мысли|die Fähigkeit, Gedanken in Worte zu fassen|умение облекать мысли в слова
+die Ausstrahlung|обаяние, харизма|die besondere Wirkung einer Person auf andere|особое впечатление, которое человек производит на других
+die Berechtigung|право, разрешение|die Erlaubnis, etwas zu tun|разрешение что-либо делать
+die Demenz|деменция|eine Erkrankung, bei der Gedächtnis und Denken nachlassen|заболевание, при котором ухудшаются память и мышление
+die Durchsetzungsfähigkeit|умение настоять на своём|die Fähigkeit, sich trotz Widerstand zu behaupten|способность отстоять свою позицию вопреки сопротивлению
+die Fachliteratur|специальная литература|Bücher und Texte zu einem bestimmten Fachgebiet|книги и тексты по определённой специальности
+der Fleiß|усердие, трудолюбие|die Bereitschaft, viel und sorgfältig zu arbeiten|готовность много и старательно работать
+das Gedächtnis|память|die Fähigkeit, sich Dinge zu merken und später abzurufen|способность запоминать и позже воспроизводить информацию
+der Geruchssinn|обоняние|die Fähigkeit, Gerüche wahrzunehmen|способность воспринимать запахи
+das Handwerk|ремесло|eine berufliche Tätigkeit, bei der man viel mit den Händen arbeitet|профессия, в которой много работают руками
+der Horizont|горизонт, кругозор|die Grenze zwischen Himmel und Erde oder die Reichweite des eigenen Denkens|граница между небом и землёй или пределы собственного мышления
+die Jazzband|джазовая группа|eine Musikgruppe, die Jazz spielt|коллектив, исполняющий джаз
+das Karate|карате|eine japanische Kampfsportart|японский вид единоборств
+die Kreation|творение, создание|etwas Neues, das jemand gestaltet hat|что-то новое, созданное человеком
+der Liegestütz|отжимание|eine Übung, bei der man den Körper mit den Armen vom Boden hochdrückt|упражнение, при котором тело поднимают от пола силой рук
+der Muskelkater|крепатура|Schmerzen in den Muskeln nach ungewohnter Belastung|боль в мышцах после непривычной нагрузки
+die Muskulatur|мускулатура|alle Muskeln des Körpers oder eines Körperteils|все мышцы тела или его части
+die Niederlage|поражение|das Verlieren eines Spiels oder Wettkampfs|проигрыш в игре или соревновании
+die Nuance|нюанс, оттенок|ein sehr feiner Unterschied|едва заметное различие
+die Objektivität|объективность|eine Beurteilung unabhängig von persönlichen Vorlieben|оценка, не зависящая от личных предпочтений
+das Pensum|объём работы, норма|die Menge an Arbeit, die man schaffen soll|количество работы, которое нужно выполнить
+der Quotient|частное|das Ergebnis einer Division|результат деления
+der Rückschlag|неудача, шаг назад|ein Ereignis, das einen im Fortschritt zurückwirft|событие, которое отбрасывает назад на пути к цели
+die Skala|шкала|eine Reihe geordneter Werte zum Messen oder Bewerten|ряд упорядоченных значений для измерения или оценки
+das Talent|талант|eine natürliche Begabung für etwas|природная одарённость в чём-либо
+der Überflieger|человек с выдающимися успехами|jemand, der viel bessere Leistungen zeigt als die meisten anderen|тот, чьи результаты намного лучше, чем у большинства
+das Verhaltensmuster|модель поведения|eine typische Art, in ähnlichen Situationen zu reagieren|характерный способ реагирования в похожих ситуациях
+die Virtuosität|виртуозность|außergewöhnliches technisches Können, etwa beim Musizieren|исключительное техническое мастерство, например в музыке
+die Vorhersage|прогноз, предсказание|eine Aussage darüber, was in Zukunft passieren wird|высказывание о том, что произойдёт в будущем
+das Vorstellungsgespräch|собеседование|ein Gespräch mit einem möglichen Arbeitgeber|беседа с потенциальным работодателем
+der Wendepunkt|переломный момент|der Moment, in dem sich eine Entwicklung entscheidend ändert|момент, когда ход событий решительно меняется
+der Zufall|случай, случайность|etwas, das ohne Absicht oder Planung passiert|то, что происходит без намерения или плана
+der Zuwachs|прирост, увеличение|eine Zunahme der Zahl oder Menge|увеличение числа или количества
+durchhalten|продержаться, выдержать|trotz Schwierigkeiten nicht aufgeben|не сдаваться, несмотря на трудности
+intensivieren|усиливать|etwas stärker machen oder vertiefen|делать что-либо сильнее или глубже
+simulieren|имитировать, моделировать|einen Vorgang nachahmen oder etwas vortäuschen|воспроизводить процесс или делать вид
+stagnieren|застаиваться|sich nicht mehr weiterentwickeln|перестать развиваться
+stricken|вязать спицами|mit Nadeln und Garn Maschen bilden|создавать петли с помощью спиц и пряжи
+verblüffen|ошеломлять, поражать|jemanden sehr überraschen|очень сильно удивлять кого-либо
+aussagekräftig|содержательный, показательный|so, dass man daraus viel entnehmen kann|такой, из которого можно многое узнать
+erhellend|проясняющий|so, dass etwas Unklares verständlich wird|такой, благодаря которому непонятное становится ясным
+relevant|значимый, существенный|für eine bestimmte Frage von Bedeutung|имеющий значение для конкретного вопроса
+tagtäglich|каждый божий день|jeden einzelnen Tag|каждый день без исключения
+einigermaßen|в некоторой степени, более-менее|bis zu einem gewissen Grad|до определённой степени
+durch eine Prüfung fallen|провалить экзамен|eine Prüfung nicht bestehen|не сдать экзамен
+eher schlecht als recht|кое-как, с грехом пополам|nur mit Mühe und mit mäßigem Erfolg|с трудом и с посредственным результатом
+Es ist noch kein Meister vom Himmel gefallen.|Мастерами не рождаются.|Wer etwas gut können will, muss erst üben.|Чтобы что-то хорошо уметь, нужно сначала потренироваться.
+etw. aus dem Ärmel schütteln|выдать что-либо с ходу|etwas ohne Vorbereitung und mit Leichtigkeit schaffen|сделать что-либо легко и без подготовки
+ganz und gar nicht|совсем нет|überhaupt nicht|нисколько, совершенно нет
+zu etw. imstande sein|быть в состоянии что-либо сделать|die nötige Fähigkeit zu etwas haben|обладать необходимой для чего-либо способностью
+in die Kritik geraten|подвергнуться критике|von anderen kritisiert werden|стать объектом критики со стороны других
+kognitive Leistungsfähigkeit|когнитивные способности|die Fähigkeit, zu denken, zu lernen und Informationen zu verarbeiten|способность мыслить, учиться и обрабатывать информацию
+ein Näschen für etw. haben|иметь чутьё на что-либо|etwas intuitiv gut einschätzen können|уметь интуитивно верно оценивать что-либо
+Noten lesen|читать ноты|musikalische Zeichen auf dem Notenblatt verstehen|понимать музыкальные знаки на нотном листе
+sein Licht unter den Scheffel stellen|преуменьшать свои достоинства|die eigenen Fähigkeiten bescheidener darstellen, als sie sind|представлять свои способности скромнее, чем они есть
+die Zähne zusammenbeißen|стиснуть зубы, собраться с силами|Schmerzen oder Schwierigkeiten tapfer aushalten|мужественно переносить боль или трудности
+zu diesem Zweck|с этой целью|um dieses Ziel zu erreichen|чтобы достичь этой цели
+`.trim().split('\n').map(s=>s.split('|'))
+const el=id=>document.getElementById(id),card=el('card'),topic=el('topic'),mode=el('mode'),size=el('size'),key='wortquiz222-v1'
+const groups=[[0,27],[28,32],[33,42],[43,56],[57,91],[92,97],[98,102],[103,115]]
+const conflicts=[[35,38,101],[7,22],[31,32],[27,91],[20,84],[76,81],[92,114],[98,99],[58,59,110],[9,18],[46,115],[36,49],[45,55,54],[10,75],[16,69],[63,92,114],[53,7],[44,60],[15,40],[56,102]]
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let s
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
+function start(){s={t:topic.selectedIndex,m:mode.selectedIndex,n:size.value,left:shuffle(data.map((_,i)=>i).filter(i=>!topic.selectedIndex||(i<57?1:2)==topic.selectedIndex)),errors:[]};round()}
+function round(retry=false){s.list=retry?shuffle([...s.errors]):s.left.splice(0,+s.n);s.retry=retry;s.i=0;s.miss=[];question()}
+function question(){s.pick=null;const q=s.list[s.i];if(q!=null){
+let pool=data.map((_,i)=>i).filter(i=>i!==q&&!conflicts.some(g=>g.includes(i)&&g.includes(q)))
+let [a,b]=groups.find(([a,b])=>q>=a&&q<=b)
+let similar=i=>i>=a&&i<=b||[[0,27,57,91],[28,32,92,97],[33,42,98,102],[43,56,103,115]].some(([x,y,z,w])=>[i,q].every(k=>k>=x&&k<=y||k>=z&&k<=w))
+let options=shuffle(pool.filter(similar))
+if(s.t&&options.filter(i=>i>=a&&i<=b).length>=3)options=options.filter(i=>i>=a&&i<=b)
+s.opts=shuffle([q,...options.slice(0,3)])}
+render();window.scrollTo(0,0)}
+function answer(i){if(s.pick!==null)return;s.pick=i;let q=s.list[s.i];if(i!==q){s.miss.push(q);if(!s.errors.includes(q))s.errors.push(q)}else s.errors=s.errors.filter(x=>x!==q);render();window.scrollTo(0,0)}
+function next(){s.i++;question()}
+function render(){
+save()
+let q=s.list[s.i],n=s.list.length,done=s.pick!==null,count=s.i+Number(done),p=s.m*2,r=2-p
+if(q==null){
+card.innerHTML='<div class="hero"><div class="tag">'+(s.retry?'Повторение': 'Раунд завершён')+'</div><h1>'+ (n-s.miss.length)+' из '+n+' верно</h1>Осталось новых слов — '+s.left.length+'</div>'+
+(s.errors.length?'<button class="go" onclick="round(true)">Повторить ошибки · '+s.errors.length+'</button>':'')+
+'<button class="go" onclick="'+(s.left.length?'round()':'start()')+'">'+(s.left.length?'Следующий раунд →':'Начать новый круг')+'</button><details><summary>Разбор раунда</summary><ol>'+s.list.map(i=>'<li>'+(s.miss.includes(i)?'✗ ':'✓ ')+'<b>'+data[i][0]+'</b> — '+data[i][1]+'<br>'+data[i][2]+'<br><small>'+data[i][3]+'</small></li>').join('')+'</ol></details>';return}
+card.innerHTML='<div class="row"><span>'+(s.retry?'Повторение':'Вопрос')+' '+(s.i+1)+' / '+n+'</span><span style="color:#107058">Верно · '+(count-s.miss.length)+'</span></div><div class="track"><div style="width:'+count/n*100+'%"></div></div><div class="hero"><div class="tag">'+(q<57?'Wissenserwerb':'Fähigkeiten und Fertigkeiten')+'</div><h1 lang="de">'+data[q][p]+'</h1>'+(done?data[q][p+1]:'')+'</div><p id="status" role="status">'+(done?(s.pick===q?'Верно!':(s.pick===-1?'Добавлено в повторение.':'Ошибка.')+' Правильный ответ — '+(s.opts.indexOf(q)+1)):(s.m?'Выбери подходящее слово или выражение':'Выбери синоним или описание'))+'</p>'+
+s.opts.map((i,k)=>'<button class="opt '+(done&&i===q?'ok':s.pick===i?'bad':'')+'" '+(done?'disabled':'onclick="answer('+i+')"')+'><b>'+(done&&i===q?'✓':s.pick===i?'×':k+1)+'</b><span><span lang="de">'+data[i][r]+'</span>'+(done?'<small>'+data[i][r+1]+'</small>':'')+'</span></button>').join('')+
+'<button class="go" onclick="'+(done?'next()':'answer(-1)')+'">'+(done?(s.i+1===n?'Результаты':'Дальше')+' →':'Не знаю')+'</button>'
+}
+for(let c of [topic,mode,size])c.onchange=()=>{if(confirmReset())start();else restore()}
+function confirmReset(){return !s.i&&!s.errors.length&&!s.retry&&s.pick===null&&s.left.length+s.list.length===[116,57,59][s.t]||confirm('Начать заново? Текущий прогресс и список ошибок сбросятся.')}
+function restore(){topic.selectedIndex=s.t;mode.selectedIndex=s.m;size.value=s.n;render()}
+el('restart').onclick=()=>{if(confirmReset())start()}
+document.addEventListener('keydown',e=>{if(e.repeat||e.target.tagName==='SELECT'||s.i>=s.list.length||e.ctrlKey||e.altKey||e.metaKey)return
+if(e.key==='Enter'&&s.pick!==null){e.preventDefault();next()}else if(/^[0-4]$/.test(e.key))answer(e.key==='0'?-1:s.opts[+e.key-1])})
+try{s=JSON.parse(localStorage.getItem(key));restore()}catch{start()}
+</script></html>
